@@ -1,0 +1,8 @@
+{
+  "name": "LapseAI",
+  "description": "A local-first agentic AI workspace for running offline models via Ollama, llama.cpp, LocalAI, and Termux with integrated IDE, terminal, live preview, and encrypted local vault.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
