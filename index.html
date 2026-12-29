@@ -2,7 +2,7 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
     <title>LapseAI</title>
     <meta
       name="description"
@@ -28,6 +28,17 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap"
       rel="stylesheet"
     />
+    <script>
+      window.__lapseInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.__lapseInstallPrompt = e;
+        window.dispatchEvent(new Event('lapse-install-ready'));
+      });
+      window.addEventListener('appinstalled', function () {
+        window.__lapseInstallPrompt = null;
+      });
+    </script>
   </head>
   <body>
     <div id="root"></div>

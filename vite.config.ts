@@ -32,6 +32,10 @@ export default defineConfig(() => {
           theme_color: '#0c0e13',
           background_color: '#0c0e13',
           display: 'standalone',
+          display_override: ['window-controls-overlay', 'standalone'],
+          orientation: 'any',
+          prefer_related_applications: false,
+          categories: ['productivity', 'utilities', 'developer'],
           start_url: base,
           scope: base,
           icons: [

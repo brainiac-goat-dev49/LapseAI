@@ -86,17 +86,17 @@ export default function App() {
 
   if (!hydrated) {
     return (
-      <div className="h-screen w-screen flex items-center justify-center bg-canvas text-ink-muted text-sm font-mono">
+      <div className="fixed inset-0 flex items-center justify-center bg-canvas text-ink-muted text-sm font-mono">
         Loading local workspace…
       </div>
     );
   }
 
   return (
-    <div className="h-screen w-screen flex overflow-hidden bg-canvas text-ink">
+    <div className="fixed inset-0 flex overflow-hidden bg-canvas text-ink">
       <Sidebar />
 
-      <main className="flex-1 flex min-w-0 h-full overflow-hidden">
+      <main className="flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.div
             key={activePage}
@@ -104,7 +104,7 @@ export default function App() {
             animate={{ opacity: 1, y: 0 }}
             exit={settings.animationsEnabled ? { opacity: 0, y: -4 } : undefined}
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="flex-1 flex min-w-0 h-full overflow-hidden"
+            className="flex-1 flex min-w-0 min-h-0 h-full overflow-hidden"
           >
             {activePage === 'chat' && <ChatView />}
             {activePage === 'desktop' && <DesktopView />}

@@ -171,11 +171,11 @@ export const ChatView: React.FC = () => {
     Boolean(thread?.locked) && !unlockedThreadIds.includes(thread?.id ?? '');
 
   return (
-    <div className="flex-1 flex min-w-0 h-full overflow-hidden">
+    <div className="flex-1 flex min-w-0 min-h-0 h-full overflow-hidden">
       {/* Main Chat Column */}
-      <div className="flex-1 flex flex-col min-w-0 h-full">
-        {/* Top Bar (Clean 3-zone header) */}
-        <header className="h-14 px-4 border-b border-line bg-surface/80 backdrop-blur-md flex items-center justify-between gap-4 shrink-0">
+      <div className="flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden">
+        {/* Top Bar (Fixed 3-zone header) */}
+        <header className="sticky top-0 z-20 h-[calc(3.5rem+env(safe-area-inset-top))] px-3 sm:px-4 border-b border-line bg-surface/95 backdrop-blur-md flex items-center justify-between gap-2 sm:gap-4 shrink-0 pt-[env(safe-area-inset-top)]">
           <div className="flex items-center gap-2.5 min-w-0">
             {!sidebarOpen && (
               <Button
@@ -255,8 +255,8 @@ export const ChatView: React.FC = () => {
           />
         ) : (
           <>
-            {/* Message Stream */}
-            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6">
+            {/* Message Stream (Only this middle section scrolls) */}
+            <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 py-6">
               <div className="max-w-3xl mx-auto space-y-6">
                 {!thread || thread.messages.length === 0 ? (
                   <div className="py-12 sm:py-20 text-center space-y-6">
@@ -304,8 +304,8 @@ export const ChatView: React.FC = () => {
               </div>
             </div>
 
-            {/* Composer */}
-            <div className="px-4 sm:px-6 pb-4 pt-2 shrink-0 bg-canvas">
+            {/* Fixed Bottom Composer */}
+            <div className="sticky bottom-0 z-20 px-3 sm:px-6 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] shrink-0 bg-canvas/95 backdrop-blur-md border-t border-line/60">
               <div className="max-w-3xl mx-auto">
                 {/* Pending attachments */}
                 {attachments.length > 0 && (

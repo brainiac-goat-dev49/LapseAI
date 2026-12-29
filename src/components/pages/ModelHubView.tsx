@@ -70,9 +70,9 @@ export const ModelHubView: React.FC = () => {
   const guideModel = models.find((m) => m.id === guideModelId) ?? null;
 
   return (
-    <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+    <div className="flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden">
       {/* Header */}
-      <header className="h-14 px-4 sm:px-6 border-b border-line bg-surface/80 backdrop-blur-md flex items-center justify-between gap-4 shrink-0">
+      <header className="sticky top-0 z-20 h-[calc(3.5rem+env(safe-area-inset-top))] px-4 sm:px-6 border-b border-line bg-surface/95 backdrop-blur-md flex items-center justify-between gap-4 shrink-0 pt-[env(safe-area-inset-top)]">
         <div className="flex items-center gap-2.5 min-w-0">
           {!sidebarOpen && (
             <Button
@@ -109,7 +109,7 @@ export const ModelHubView: React.FC = () => {
         </div>
       </header>
 
-      <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6">
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <div className="max-w-6xl mx-auto space-y-5">
           {/* Controls Row */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Download, Share2, Smartphone } from 'lucide-react';
+import { CheckCircle2, Download, Share2 } from 'lucide-react';
 import { usePWAInstall } from '../../hooks/usePWAInstall';
 import { Modal } from './Modal';
 import { Button } from './Primitives';
@@ -13,13 +13,21 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
   compact = false,
   showWhenUnsupported = false,
 }) => {
-  const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
-  const [showGuide, setShowGuide] = useState(false);
+  const { isInstallable, isInstalled, isIOS, swReady, inIframe, install } = usePWAInstall();
+  const [showStatusModal, setShowStatusModal] = useState(false);
 
+  // Already running as an installed standalone PWA
   if (isInstalled) {
-    return null;
+    if (!showWhenUnsupported) return null;
+    return (
+      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-500">
+        <CheckCircle2 className="w-3.5 h-3.5" />
+        <span>Installed as App</span>
+      </span>
+    );
   }
 
+  // Native Chromium / Android / Desktop PWA install dialog ready
   if (isInstallable) {
     return (
       <Button
@@ -28,8 +36,8 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         onClick={() => {
           void install();
         }}
-        aria-label="Install LapseAI as offline app"
-        title="Install LapseAI for offline use"
+        aria-label="Install LapseAI app"
+        title="Install LapseAI as a standalone offline app"
       >
         <Download className="w-3.5 h-3.5" />
         <span className={compact ? 'hidden sm:inline' : ''}>Install App</span>
@@ -37,58 +45,65 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
     );
   }
 
-  if (isIOS || showWhenUnsupported) {
+  // In Settings, still show a clear Install App button that triggers native info
+  if (showWhenUnsupported || isIOS) {
     return (
       <>
         <Button
-          variant="secondary"
+          variant="primary"
           size="sm"
-          onClick={() => setShowGuide(true)}
-          aria-label="How to install LapseAI"
+          onClick={async () => {
+            const outcome = await install();
+            if (outcome === 'unavailable') {
+              setShowStatusModal(true);
+            }
+          }}
+          aria-label="Install LapseAI app"
         >
-          <Smartphone className="w-3.5 h-3.5" />
-          <span className={compact ? 'hidden sm:inline' : ''}>
-            {isIOS ? 'Install on iOS' : 'Install Guide'}
-          </span>
+          <Download className="w-3.5 h-3.5" />
+          <span className={compact ? 'hidden sm:inline' : ''}>Install App</span>
         </Button>
 
         <Modal
-          open={showGuide}
-          onClose={() => setShowGuide(false)}
-          title={isIOS ? 'Install LapseAI on iPhone / iPad' : 'Install LapseAI as an Offline App'}
+          open={showStatusModal}
+          onClose={() => setShowStatusModal(false)}
+          title={isIOS ? 'Install LapseAI on Safari (iOS)' : 'Native PWA Install Not Ready Yet'}
           maxWidth="sm"
           footer={
-            <Button variant="primary" size="sm" onClick={() => setShowGuide(false)}>
+            <Button variant="primary" size="sm" onClick={() => setShowStatusModal(false)}>
               Got it
             </Button>
           }
         >
           {isIOS ? (
             <div className="space-y-2.5 text-sm text-ink-secondary leading-relaxed">
-              <p className="flex items-center gap-2">
-                <Share2 className="w-4 h-4 text-accent shrink-0" />
+              <p className="flex items-start gap-2">
+                <Share2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                 <span>
-                  1. Tap the <strong className="text-ink">Share</strong> button in Safari&apos;s toolbar.
+                  Safari on iOS does not support the automatic install prompt yet. Open the{' '}
+                  <strong className="text-ink">Share</strong> menu and select{' '}
+                  <strong className="text-ink">Add to Home Screen</strong> to run LapseAI as a standalone app.
                 </span>
               </p>
+            </div>
+          ) : inIframe ? (
+            <div className="space-y-2.5 text-sm text-ink-secondary leading-relaxed">
               <p>
-                2. Scroll down and tap <strong className="text-ink">Add to Home Screen</strong>.
-              </p>
-              <p className="text-xs text-ink-muted">
-                Once added, LapseAI launches fullscreen and works offline using cached assets and IndexedDB.
+                Browsers block native PWA install prompts inside embedded previews. Open your deployed HTTPS link directly in{' '}
+                <strong className="text-ink">Chrome, Edge, or Brave</strong>, then tap{' '}
+                <strong className="text-ink">Install App</strong> to install it directly on your device.
               </p>
             </div>
           ) : (
             <div className="space-y-2.5 text-sm text-ink-secondary leading-relaxed">
               <p>
-                Open your deployed HTTPS site (such as <strong className="text-ink">github.io</strong>) in Chrome, Edge, or Brave.
-              </p>
-              <p>
-                Tap the browser menu (or address bar install icon) and select{' '}
-                <strong className="text-ink">Install LapseAI</strong> / <strong className="text-ink">Add to Home Screen</strong>.
+                {swReady
+                  ? 'The offline service worker is active, so Chrome/Edge may either show the Install icon in the address bar / browser menu (Install app) or wait until the prompt becomes eligible.'
+                  : 'Waiting for the offline service worker to finish activating. Reload once over HTTPS, then click Install App to trigger the native browser install dialog.'}
               </p>
               <p className="text-xs text-ink-muted">
-                After the first load, the service worker caches the workspace so you can open and use it offline anytime.
+                Tip: If you already dismissed the prompt or previously installed LapseAI, check your browser menu for{' '}
+                <strong className="text-ink">Install app</strong> or <strong className="text-ink">Open in LapseAI</strong>.
               </p>
             </div>
           )}

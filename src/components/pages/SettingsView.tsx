@@ -135,8 +135,8 @@ export const SettingsView: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
-      <header className="h-14 px-4 sm:px-6 border-b border-line bg-surface/80 backdrop-blur-md flex items-center justify-between gap-4 shrink-0">
+    <div className="flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden">
+      <header className="sticky top-0 z-20 h-[calc(3.5rem+env(safe-area-inset-top))] px-4 sm:px-6 border-b border-line bg-surface/95 backdrop-blur-md flex items-center justify-between gap-4 shrink-0 pt-[env(safe-area-inset-top)]">
         <div className="flex items-center gap-2.5">
           {!sidebarOpen && (
             <Button
@@ -159,7 +159,7 @@ export const SettingsView: React.FC = () => {
         )}
       </header>
 
-      <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6">
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <div className="max-w-3xl mx-auto space-y-6">
           {/* Appearance */}
           <section className="rounded-2xl border border-line bg-surface p-5 space-y-5">
@@ -287,7 +287,7 @@ export const SettingsView: React.FC = () => {
               <div className="min-w-0 flex-1 space-y-0.5">
                 <p className="text-sm font-medium text-ink">Install as Offline App (PWA)</p>
                 <p className="text-xs text-ink-muted leading-relaxed">
-                  Install LapseAI to your home screen or desktop so it launches standalone and runs offline via cached assets.
+                  Install LapseAI directly onto your device via the browser&apos;s native PWA installer so it runs standalone and offline.
                 </p>
               </div>
               <div className="shrink-0">
