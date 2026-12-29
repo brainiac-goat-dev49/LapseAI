@@ -272,7 +272,7 @@ const CartesianChartSvg: React.FC<CartesianProps> = ({
 }) => {
   const width = 620;
   const height = 240;
-  const pad = { top: 18, right: 20, bottom: xLabel ? 42 : 30, left: yLabel ? 56 : 44 };
+  const pad = { top: 18, right: 20, bottom: xLabel ? 42 : 30, left: yLabel ? 74 : 60 };
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
 
@@ -383,7 +383,7 @@ const CartesianChartSvg: React.FC<CartesianProps> = ({
                 fontSize="10"
                 className="fill-ink-muted"
               >
-                {label.length > 11 ? `${label.slice(0, 10)}…` : label}
+                {label.length > 16 ? `${label.slice(0, 15)}…` : label}
               </text>
             </g>
           );
@@ -464,7 +464,7 @@ const CartesianChartSvg: React.FC<CartesianProps> = ({
                   fontSize="10"
                   className="fill-ink-muted"
                 >
-                  {label.length > 11 ? `${label.slice(0, 10)}…` : label}
+                  {label.length > 16 ? `${label.slice(0, 15)}…` : label}
                 </text>
               </g>
             );
@@ -632,7 +632,7 @@ const ScatterChartSvg: React.FC<ScatterProps> = ({
 }) => {
   const width = 620;
   const height = 240;
-  const pad = { top: 18, right: 20, bottom: xLabel ? 42 : 30, left: yLabel ? 56 : 44 };
+  const pad = { top: 18, right: 20, bottom: xLabel ? 42 : 30, left: yLabel ? 74 : 60 };
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
 

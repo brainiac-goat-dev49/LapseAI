@@ -20,7 +20,7 @@ import { desktopVfs } from '../../services/containerVfs';
 import { useDesktopStore } from '../../store/useDesktopStore';
 import { useWorkspaceStore } from '../../store/useWorkspaceStore';
 import type { DesktopAppId } from '../../types/desktop';
-import { XP_STARTFLAG, XP_USERPIC, xpDesktopIcon, xpIconFor } from '../../utils/lapseLogic';
+import { XP_BLISS, XP_STARTFLAG, XP_USERPIC, xpDesktopIcon, xpIconFor } from '../../utils/lapseLogic';
 import { Modal } from '../ui/Modal';
 import { Button, TextInput } from '../ui/Primitives';
 import { ContextMenu, type ContextMenuItem } from '../ui/ContextMenu';
@@ -154,7 +154,7 @@ export const DesktopView: React.FC<DesktopViewProps> = ({ embedded = false, onEx
   const wallpaperStyle: React.CSSProperties =
     wallpaper === 'bliss'
       ? {
-          backgroundImage: 'url(/src/xp-assets/bliss.jpg)',
+          backgroundImage: `url(${XP_BLISS})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }

@@ -1,5 +1,6 @@
 import type { ChatMessage, LocalModel } from '../types/workspace';
 import type { CloudinaryConfig, DesktopAppId } from '../types/desktop';
+import { assetUrl } from './assetUrl';
 
 // ---------------------------------------------------------------------------
 // LapseAI Self-Awareness Manual & Unrestricted Persona Prefix
@@ -329,8 +330,8 @@ export function validateProxyUrl(raw: string): { ok: boolean; error?: string } {
 // Real Imported Windows XP Bitmap Resolution (exact port of src/xp-icons.js)
 // ---------------------------------------------------------------------------
 
-const XP_BASE = '/src/xp-assets/icons/';
-const XP_SIZES = '/src/xp-assets/icons/sizes/';
+const XP_BASE = assetUrl('src/xp-assets/icons/');
+const XP_SIZES = assetUrl('src/xp-assets/icons/sizes/');
 
 const XP_APP_ICON: Record<string, string> = {
   terminal: 'cmd_exe.png',
@@ -408,9 +409,9 @@ export function xpDesktopIcon(name: string, px = 32): string {
   return resolveXpFile(XP_DESKTOP_ICON_FILE[name] || 'shell32_2.png', px);
 }
 
-export const XP_STARTFLAG = '/src/xp-assets/startflag.png';
-export const XP_BLISS = '/src/xp-assets/bliss.jpg';
-export const XP_USERPIC = '/src/xp-assets/userpics/astronaut.png';
+export const XP_STARTFLAG = assetUrl('src/xp-assets/startflag.png');
+export const XP_BLISS = assetUrl('src/xp-assets/bliss.jpg');
+export const XP_USERPIC = assetUrl('src/xp-assets/userpics/astronaut.png');
 
 // ---------------------------------------------------------------------------
 // Real Per-Model Setup, Termux & Troubleshooting Guides (Zero Placeholders)

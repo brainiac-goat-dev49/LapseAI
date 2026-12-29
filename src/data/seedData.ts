@@ -7,9 +7,11 @@ import type {
   WorkspaceSettings,
 } from '../types/workspace';
 
-export const AVATAR_ASSET = '/src/assets/images/avatar_local_user_1798348699259.jpg';
-export const SAMPLE_ARCH_ASSET = '/src/assets/images/studio_sample_arch_1798348699482.jpg';
-export const SAMPLE_SYNTH_ASSET = '/src/assets/images/studio_sample_synth_1798348700646.jpg';
+import { assetUrl } from '../utils/assetUrl';
+
+export const AVATAR_ASSET = assetUrl('src/assets/images/avatar_local_user_1798348699259.jpg');
+export const SAMPLE_ARCH_ASSET = assetUrl('src/assets/images/studio_sample_arch_1798348699482.jpg');
+export const SAMPLE_SYNTH_ASSET = assetUrl('src/assets/images/studio_sample_synth_1798348700646.jpg');
 
 const now = Date.now();
 const minsAgo = (m: number) => now - m * 60_000;
@@ -301,7 +303,7 @@ Everything here runs **offline and locally** on your device — chats, Markdown,
   "title": "Estimated RAM Usage by Local Model",
   "subtitle": "Q4_K_M weights + 8k–16k KV cache (GB)",
   "unit": " GB",
-  "labels": ["Piper Ryan (TTS)", "Qwen 2.5 1.5B", "Llama 3.2 3B", "Qwen 2.5 7B", "Qwen 2.5 VL 7B"],
+  "labels": ["Piper Ryan", "Qwen 1.5B", "Llama 3.2 3B", "Qwen 2.5 7B", "Qwen VL 7B"],
   "series": [
     { "name": "RAM Needed", "data": [0.4, 1.5, 2.8, 6.0, 6.9], "color": "#5b7cfa" }
   ]

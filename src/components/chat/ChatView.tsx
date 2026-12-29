@@ -19,6 +19,7 @@ import { groupTurns, xpDesktopIcon } from '../../utils/lapseLogic';
 import { startSpeechCapture, type SpeechSession } from '../../utils/voice';
 import { LockScreen } from '../layout/LockScreen';
 import { Button, CustomSelect, Tooltip } from '../ui/Primitives';
+import { PWAInstallButton } from '../ui/PWAInstallButton';
 import { MessageCard } from './MessageCard';
 
 const STARTER_PROMPTS = [
@@ -198,6 +199,7 @@ export const ChatView: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            <PWAInstallButton compact />
             <CustomSelect
               value={activeModelId}
               options={modelOptions}

@@ -3,6 +3,7 @@ import { Bomb, Flag, RotateCcw } from 'lucide-react';
 import { desktopVfs } from '../../../services/containerVfs';
 import { useDesktopStore } from '../../../store/useDesktopStore';
 import type { MinesweeperBestTimes } from '../../../types/desktop';
+import { assetUrl } from '../../../utils/assetUrl';
 
 type Level = 'beginner' | 'intermediate' | 'expert';
 
@@ -230,7 +231,7 @@ export const MinesweeperApp: React.FC = () => {
               >
                 {cell.flagged && !cell.open ? (
                   theme === 'xp' ? (
-                    <img src="/src/xp-assets/winmine/flag.png" alt="F" className="w-4 h-4" />
+                    <img src={assetUrl('src/xp-assets/winmine/flag.png')} alt="F" className="w-4 h-4" />
                   ) : (
                     <Flag className="w-3.5 h-3.5 text-rose-600" />
                   )
@@ -239,7 +240,7 @@ export const MinesweeperApp: React.FC = () => {
                 ) : cell.count > 0 ? (
                   theme === 'xp' ? (
                     <img
-                      src={`/src/xp-assets/winmine/n${cell.count}.png`}
+                      src={assetUrl(`src/xp-assets/winmine/n${cell.count}.png`)}
                       alt={String(cell.count)}
                       className="w-5 h-5"
                     />

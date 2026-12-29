@@ -38,6 +38,7 @@ import {
   TextInput,
   Toggle,
 } from '../ui/Primitives';
+import { PWAInstallButton } from '../ui/PWAInstallButton';
 
 const ACCENTS: { id: AccentColor; label: string; swatch: string }[] = [
   { id: 'indigo', label: 'Indigo', swatch: '#5b7cfa' },
@@ -280,6 +281,18 @@ export const SettingsView: React.FC = () => {
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Open Welcome Chat</span>
               </Button>
+            </div>
+
+            <div className="pt-3 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="min-w-0 flex-1 space-y-0.5">
+                <p className="text-sm font-medium text-ink">Install as Offline App (PWA)</p>
+                <p className="text-xs text-ink-muted leading-relaxed">
+                  Install LapseAI to your home screen or desktop so it launches standalone and runs offline via cached assets.
+                </p>
+              </div>
+              <div className="shrink-0">
+                <PWAInstallButton showWhenUnsupported />
+              </div>
             </div>
           </section>
 
