@@ -62,7 +62,7 @@ Everything inside LapseAI runs locally on your device — chats, Markdown, KaTeX
 - **Installable Offline PWA**
   - Generated Web App Manifest (`manifest.webmanifest`), standard & maskable PNG icons (`192x192`, `512x512`), iOS `apple-touch-icon.png` (`180x180`), and auto-updating **Workbox** service worker (`registerType: 'autoUpdate'`).
   - Precaches the app shell, assets, and offline **Monaco Editor** workers so LapseAI launches standalone and works offline after the first visit.
-  - Includes an in-app **Install App / Install Guide** button (header + Settings) with Chromium install prompt handling and iOS Safari instructions, plus an automatic **Offline Mode** status indicator.
+  - Includes an in-app **Install App** button (header + Settings) that triggers the browser's native PWA install prompt when available.
 
 ---
 
@@ -278,7 +278,7 @@ Cloudinary credentials are stored strictly in browser `localStorage` and are nev
 │   │   ├── desktop/              # DesktopView, DesktopWindow, InlineContainerCard, apps/ (12 XP apps + monacoSetup.ts)
 │   │   ├── layout/               # Sidebar, LockScreen
 │   │   ├── pages/                # ModelHubView, QuickToolsView, DocsView, SettingsView, VaultView
-│   │   └── ui/                   # Primitives, Modal, ContextMenu, Toast, PWAInstallButton, OfflineIndicator
+│   │   └── ui/                   # Primitives, Modal, ContextMenu, Toast, PWAInstallButton
 │   ├── data/                     # modelCatalog.ts, seedData.ts, docsContent.ts
 │   ├── hooks/                    # usePWAInstall.ts (install prompt + online/offline status)
 │   ├── services/                 # localEngine, containerVfs, containerShell, containerRuntime, packageManager, cloudinary, persistence

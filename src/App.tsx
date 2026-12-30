@@ -11,7 +11,6 @@ import { DocsView } from './components/pages/DocsView';
 import { SettingsView } from './components/pages/SettingsView';
 import { VaultView } from './components/pages/VaultView';
 import { ToastStack } from './components/ui/Toast';
-import { OfflineIndicator } from './components/ui/OfflineIndicator';
 
 export default function App() {
   const {
@@ -127,7 +126,6 @@ export default function App() {
         />
       )}
 
-      <OfflineIndicator />
       <ToastStack toasts={toasts} onDismiss={dismissToast} />
     </div>
   );
